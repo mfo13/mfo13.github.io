@@ -650,8 +650,8 @@
         params += !checked('troughcolordefault') && getvalue('troughcolor').toLowerCase() != currentdefaults['troughcolor'].toLowerCase() ? '&troughcolor='+getvalue('troughcolor').replace('#','') : '';
         params += checked('clickprogressoff') && currentdefaults['clickprogress']=='1' ? '&clickprogress=0' : '';
         params += !checked('clickprogressoff') && currentdefaults['clickprogress']=='0' ? '&clickprogress=1' : '';
-        params += checked('snapon') && currentdefaults['snap']=='0' ? '&snap=1' : '';
-        params += !checked('snapon') && currentdefaults['snap']=='1' ? '&snap=0' : '';
+        params += checked('snapon') ? '&snap=1' : '';
+        //params += !checked('snapon') && currentdefaults['snap']=='1' ? '&snap=0' : '';
         params += !checked('buttonbardefault') && getvalue('buttonbar')!=currentdefaults['buttonbar'] ? '&buttonbar='+getvalue('buttonbar') : '';
         params += getvalue('buttonheight')!=currentdefaults['buttonheight'] ? '&buttonheight='+getvalue('buttonheight') : '';
         params += getvalue('butsymbolscale')!=currentdefaults['butsymbolscale'] ? '&butsymbolscale='+getvalue('butsymbolscale') : '';

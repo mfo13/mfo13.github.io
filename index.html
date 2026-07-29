@@ -151,7 +151,7 @@
       <h1>AnimCubeJS Configuration Tool</h1>
       <div class="layout-grid">
         <div class="coluna-menu">
-          <b><a href="https://animcubejs.cubing.net/animcubejs.html#parameters" target="_blank" rel="noopener noreferrer">Documentation</a></b>
+          <b><a href="https://animcubejs.cubing.net/animcubejs.html#parameters" target="_blank" rel="noopener noreferrer" style="color: blue">Documentation</a></b>
           <hr style="border-style: groove; border-width: 2px;">
           <b>Cube:</b>
           <select id="cubesize" data-default="3" style="font-size: 15px;"
@@ -177,7 +177,10 @@
               <a href="javascript:void(0)" id="label:showconfig" onclick="reverse('showconfig');"><u>config &#8631;</u></a>
               <br>
               <div id='showconfig' style='display: none;'>
-                <span style="font-size:12px;">AnimCube.txt (override default settings)</span>
+                <span style="font-size: 14px;">File name:</span> 
+                <input type="text" id="configfilename" value="AnimCube.txt" onchange="replace_cube()"></input>
+                <br>
+                <span style="font-size: 14px;">Content:</span>
                 <br>
                 <textarea id="config" data-default="" rows="5" cols="50" autocomplete="off" style="resize: none" onchange="setdefaultvalues(); dopallet(); unfold_colorscheme(); unfold_cube(); unfold_supercube(); updatecolor(); replace_cube();"></textarea>
                 <br>
@@ -738,7 +741,7 @@
           configtext = Object.entries(final).map(([chave, valor]) => `${chave}=${valor}`);
           configtext = configtext.join('<br>');
 		      configtext = configtext=='' ? '&nbsp;<br>&nbsp;<br>' : configtext;
-		      params = getvalue('config')!='' ? '&config=AnimCube.txt'+params : params;
+		      params = getvalue('config')!='' ? '&config='+getvalue('configfilename')+params : params;
 		      params = params.replace('&','');
 	      }
 	      

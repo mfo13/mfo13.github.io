@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AnimMinx.js: demo</title>
+    <style>
+      body{font:16px/1.45 sans-serif;
+        margin:16px auto;
+        max-width:1470px;
+        padding:0 16px;
+        background:#fff;
+        color:#222}
+      .row{display:flex;
+        flex-wrap:wrap;
+        gap:24px}
+      figure{margin:0;
+        max-width:340px}
+      figcaption{margin-bottom:4px;
+        font-weight:bold}
+      .minx{max-width:100%}
+      code{font-size:13px;
+        overflow-wrap:anywhere}
+      table{border-collapse:collapse}
+      td{border-top:1px solid #ccc;
+        padding:5px 12px 5px 0;
+        vertical-align:top}
+      td:first-child{min-width:130px;
+        max-width:300px}
+    </style>
+    <script src="js/AnimMinx.js"></script>
+  </head>
+  <body>
+    <h1>AnimMinx.js</h1>
+    <p>Drag a sticker to turn its layer. Drag the center of a face or the background to rotate the whole minx.</p>
+    <div class="row">
+      <figure>
+        <figcaption>Megaminx</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxMega('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+        </div>
+        <code>AnimMinxMega("move=random&amp;initrevmove=#")</code>
+      </figure>
+      <figure>
+        <figcaption>Gigaminx</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxGiga('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+        </div>
+        <code>AnimMinxGiga("move=random&amp;initrevmove=#")</code>
+      </figure>
+      <figure>
+        <figcaption>Teraminx</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxTera('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+        </div>
+        <code>AnimMinxTera("move=random&amp;initrevmove=#")</code>
+      </figure>
+      <figure>
+        <figcaption>Petaminx</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxPeta('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+        </div>
+        <code>AnimMinxPeta("move=random&amp;initrevmove=#")</code>
+      </figure>
+    </div>
+    <h2>More examples</h2>
+    <div class="row">
+      <figure>
+        <figcaption>Information and multiple sequences</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxMega("move={Commutator} R U R' U';{Pochmann} R++ D-- R-- D++ U'&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</script>
+        </div>
+        <code>AnimMinxMega("move={Commutator} R U R&#x27; U&#x27;;{Pochmann} R++ D-- R-- D++ U&#x27;")</code>
+      </figure>
+      <figure>
+        <figcaption>Hidden faces</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxGiga("hint=8&scale=6&move=2-3R U 2F' u2&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</script>
+        </div>
+        <code>AnimMinxGiga("hint=8&amp;scale=6&amp;move=2-3R U 2F&#x27; u2&amp;initrevmove=#")</code>
+      </figure>
+      <figure>
+        <figcaption>Sticker numbers</figcaption>
+        <div class="minx" style="width:340px;height:380px">
+          <script>AnimMinxGiga('numbers=1&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+        </div>
+        <code>AnimMinxGiga("numbers=1")</code>
+      </figure>
+    </div>
+    <h2>Faces</h2>
+    <p>
+      U is on top and F is in front. Around U: F, R, BR, BL and L. Around D: B, DL, FL, FR and DR. Opposite faces: U-D, F-B, R-DL, BR-FL, BL-FR and L-DR. To turn the faces B and R in sequence, write <code>B R</code> with a space, because <code>BR</code> is a face.
+    </p>
+    <h2>Moves</h2>
+    <table>
+      <tr>
+        <td>
+          <code>U  U&#x27;</code>
+        </td>
+        <td>
+          outer layer, 72° clockwise and counterclockwise
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>U2  U2&#x27;</code>
+        </td>
+        <td>
+          144° in each direction
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>2U  3U</code>
+        </td>
+        <td>
+          only the 2nd or the 3rd layer
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>2-3U</code>
+        </td>
+        <td>
+          from the 2nd to the 3rd layer
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>u  Uw</code>
+        </td>
+        <td>
+          the first two layers
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>3u  3Uw</code>
+        </td>
+        <td>
+          the first three layers
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>Uc  x y z</code>
+        </td>
+        <td>
+          the whole minx (x = Rc, y = Uc, z = Fc)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>R++ R-- D++ D--</code>
+        </td>
+        <td>
+          megaminx scramble moves
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>. {text} ;</code>
+        </td>
+        <td>
+          pause, information and next sequence
+        </td>
+      </tr>
+    </table>
+    <h2>Options</h2>
+    <table>
+      <tr>
+        <td>
+          <code>n</code>
+        </td>
+        <td>
+          megaminx, gigaminx, teraminx, petaminx (or 3, 5, 7, 9)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>move, initmove, initrevmove, demo</code>
+        </td>
+        <td>
+          sequences, with <code>random</code> and <code>#</code> as in AnimCube
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>randmoves</code>
+        </td>
+        <td>
+          number of moves generated by <code>random</code> (default: 15 × n)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>position</code>
+        </td>
+        <td>
+          letters u d l r f b, 15° each (default: uuu)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>speed, doublespeed</code>
+        </td>
+        <td>
+          duration of the turns (default: 10 and 15)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>perspective, scale, align</code>
+        </td>
+        <td>
+          as in AnimCube
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>hint</code>
+        </td>
+        <td>
+          shows the hidden faces, for example <code>hint=8</code>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>colorscheme</code>
+        </td>
+        <td>
+          12 letters, in the order U F R BR BL L D B DL FL FR DR
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>facelets</code>
+        </td>
+        <td>
+          color of each sticker, 12 faces in the same order (11, 31, 61 or 101 per face)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>numbers=1</code>
+        </td>
+        <td>
+          shows the sticker numbers used in facelets
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>colors</code>
+        </td>
+        <td>
+          up to 10 hexadecimal colors, used by the digits 0 to 9
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>bgcolor, cubecolor, butbgcolor, slidercolor, sliderbgcolor</code>
+        </td>
+        <td>
+          hexadecimal colors
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>borderwidth</code>
+        </td>
+        <td>
+          space between the stickers, 0 to 20 (default: 8)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>movetext, textsize, fonttype, counter</code>
+        </td>
+        <td>
+          texts
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>metric</code>
+        </td>
+        <td>
+          1 = 72° turns, 2 = face turns, 3 = slice turns
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>buttonbar, buttonheight</code>
+        </td>
+        <td>
+          button bar
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>edit, repeat, clickprogress</code>
+        </td>
+        <td>
+          0 turns the option off
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>config, id</code>
+        </td>
+        <td>
+          configuration file and page element
+        </td>
+      </tr>
+    </table>
+    <p>Color letters: w white, g green, r red, b blue, y yellow, v violet, l light gray, n light green, o orange, c light blue, e cream, p pink, d dark gray, m magenta, k black and . gray.</p>
+  </body>
+</html>

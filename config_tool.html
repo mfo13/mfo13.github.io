@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	  
+    <!-- Set the correct path to favicon here -->
+    <!--your server -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- or CDN delivery -->
+    <!-- <link rel="icon" href="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/sources/images/favicon.ico" type="image/x-icon"> -->
+    <!-- -->
+	  
+    <title>AnimCubeJS Configuration Tool</title>
+    <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+    <meta name="description" content="User friendly configuration tool for AnimCubeJS">
+    <meta name="keywords" content="AnimCubeJS, configuration, tool">
+    <meta name="author" content="Marcelo Falcão de Oliveira">
+    <meta name="version" content="2.0">
+
+    <!-- Set the correct paths to Animcube scripts here -->
+    <!-- your server -->
+    <script src="scripts/AnimCube2.js"></script>
+    <script src="scripts/AnimCube3.js"></script>
+    <script src="scripts/AnimCube4.js"></script>
+    <script src="scripts/AnimCube5.js"></script>
+    <script src="scripts/AnimCube6.js"></script>
+    <script src="scripts/AnimCube7.js"></script>
+    <!-- or CDN delivery -->
+    <!-- <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cubing/AnimCubeJS@master/AnimCube7.min.js"></script> -->
+    <!-- -->
+	  
+  </head>
+
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Open+Sans);
+    body {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: fit-content(50%) max-content;
+      gap: 20px;
+      justify-content: safe center;
+      margin: 0 auto;
+    }
+    .tabs {
+      min-width: 400px;
+      max-width: 800px;
+    }
+    @media (max-width: 768px) {
+      .layout-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .coluna-menu {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto;
+        box-sizing: border-box;
+        display: block;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+      }
+      .coluna-menu table, 
+      .coluna-conteudo table {
+        max-width: 100% !important;
+        width: 100% !important;
+        table-layout: auto;
+      }
+      .coluna-menu * {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .tabs {
+        width: 100%;
+      }
+    }
+    h1 {
+      text-align: center;
+    }
+    table, td {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 15px;
+      text-align: left;
+      padding-left: 10px;
+      padding-right: 10px;
+      vertical-align: top;
+    }
+    a:link {
+      color: black;
+      text-decoration: none;
+    }
+    a:visited {
+      color: black;
+      text-decoration: none;
+    }
+    a:hover {
+      color: blue;
+      text-decoration: none;
+    }
+    a:active {
+      color: green;
+      text-decoration: underline;
+    }
+    .cubo {
+      border: 1px solid black;
+      padding: 0px;
+    }
+    .face {
+      border: 1px solid black;
+      padding: 0px;
+      font-size: 12px;
+    }
+    .opencube {
+      font-family: 'Open Sans', sans-serif;
+      padding: 0px;
+      border-collapse: 0px;
+      border-spacing: 0px;
+    }
+    .position {
+      padding: 0px;
+      border-collapse: 0px;
+      border-spacing: 0px;
+    }
+    table.position td {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 40px;
+      padding: 0px;
+      border-collapse: 0px;
+      border-spacing: 0px;
+      vertical-align: middle;
+      text-align: center;
+    }
+  </style>
+
+  <body>
+    <div class="container">
+      <h1>AnimCubeJS Configuration Tool</h1>
+      <div class="layout-grid">
+        <div class="coluna-menu">
+          <b><a href="https://animcubejs.cubing.net/animcubejs.html#parameters" target="_blank" rel="noopener noreferrer" style="color: blue">Documentation</a></b>
+          <hr style="border-style: groove; border-width: 2px;">
+          <b>Cube:</b>
+          <select id="cubesize" data-default="3" style="font-size: 15px;"
+           onchange="check('faceletsdefault', true); setdisplay('showcolorscheme','block'); unfold_cube(); unfold_supercube(); replace_cube();">
+            <option value="2">2x2x2</option>
+            <option value="3" selected>3x3x3</option>
+            <option value="4">4x4x4</option>
+            <option value="5">5x5x5</option>
+            <option value="6">6x6x6</option>
+            <option value="7">7x7x7</option>
+          </select>
+          <hr style="border-style: groove; border-width: 2px;">
+          <a href="javascript:void(0)" id="label:cubesettings" onclick="reverse('cubesettings');"><b>Cube Settings &#8631;</b></a>
+          <div id="cubesettings" style="display: none;">
+            <hr>
+            frame width: 
+            <input type="number" id="width" style="width:50px;" value="400" step="1" min="50" max="999" onchange="replace_cube()"/> px
+            <br>
+            frame height: 
+            <input type="number" id="height" style="width:50px;" value="400" step="1" min="50" max="999" onchange="replace_cube()"/> px
+            <br>
+            <div id="configfile">
+              <a href="javascript:void(0)" id="label:showconfig" onclick="reverse('showconfig');"><u>config &#8631;</u></a>
+              <br>
+              <div id='showconfig' style='display: none;'>
+                <span style="font-size: 14px;">File name:</span> 
+                <input type="text" id="configfilename" value="AnimCube.txt" onchange="replace_cube()">
+                <br>
+                <span style="font-size: 14px;">Content:</span>
+                <br>
+                <textarea id="config" data-default="" rows="5" cols="50" autocomplete="off" style="resize: none" onchange="setdefaultvalues(); dopallet(); unfold_colorscheme(); unfold_cube(); unfold_supercube(); updatecolor(); replace_cube();"></textarea>
+                <br>
+              </div>
+            </div>
+            bgcolor: 
+            <input type="color" id="bgcolor" class="parameter" value="#808080" data-default="#808080" style='display: none;' onchange="setdefaultvalues(); replace_cube();"/>
+            <input type='checkbox' id="bgcolordefault" checked onchange="setdisplay('bgcolor', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('bgcolor',currentdefaults['bgcolor']); replace_cube();"/>default
+            <br>
+            cubecolor:  
+            <input type="color" id="cubecolor" class="parameter" value="#000000" data-default="#000000" style='display: none;' onchange="replace_cube()"/>
+            <input type='checkbox' id="cubecolordefault" checked onchange="setdisplay('cubecolor', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('cubecolor',currentdefaults['cubecolor']); replace_cube();"/>default
+            <br>
+            snap:
+            <input type="radio" name="snap"  id="snapon" onchange="replace_cube();"/>on 
+            <input type="radio" name="snap"  class="parameter" id="snap" data-default="0" checked onchange="replace_cube();"/>off
+            <br>
+            repeat: 
+            <input type="radio" name="repeat" id="repeat" class="parameter" data-default="1" checked onchange="replace_cube();"/>on 
+            <input type="radio" name="repeat" id="repeatoff" onchange="replace_cube();"/>off
+            <br>
+            edit: 
+            <input type="radio" name="edit" id="edit" class="parameter" data-default="1" checked onchange="replace_cube();"/>on 
+            <input type="radio" name="edit" id="editoff"  onchange="replace_cube();"/>off
+            <br>
+            speed: 
+            <input type="number" id="speed" class="parameter" style="width:40px;" step="1" min="1" max="99" value="10" data-default="10" onchange="replace_cube();"/>
+            <br>
+            doublespeed: 
+            <input type="number" id="doublespeed" class="parameter" style="width:40px;" step="1" min="0" max="99" value="0" data-default="0" onchange="replace_cube();"/>
+            <br>
+            position:
+            <input id='positiondefault' type="checkbox" checked onchange="changeposition(''); replace_cube();"/>default
+            <br> 
+            <textarea id="position" class="parameter" style="width:120px; display: none;" data-default="lluu">lluu</textarea>
+            <div id="changeposition" style="display: none;">
+              
+                <table class="position" style="margin: 0 auto;">
+                  <tbody>
+                    <tr>
+                      <td style="column-width: 12px;">
+                        <a href="javascript:void(0)" onclick="changeposition('u'); replace_cube();">↤</a>
+                      </td>
+                      <td td style="line-height: 40px;">
+                        <a href="javascript:void(0)" onclick="changeposition('r'); replace_cube();">↥</a>
+                        <br>
+                        <a href="javascript:void(0)" onclick="changeposition('l'); replace_cube();">↧</a>
+                      </td>
+                      <td>
+                        <a href="javascript:void(0)" onclick="changeposition('d'); replace_cube();">↦</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="line-height: 20px;">
+                        <a href="javascript:void(0)" onclick="changeposition('f'); replace_cube();">↻</a>
+                      </td>
+                      <td>
+                      </td>
+                      <td style="line-height: 20px;">
+                        <a href="javascript:void(0)" onclick="changeposition('b'); replace_cube();">↺</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              
+              <br>
+            </div>
+            scale: 
+            <input type="number" id="scale" class="parameter" style="width:40px;" step="1" min="0" max="99" value="0" data-default="0" onchange="replace_cube()"/>
+            <br>
+            align: 
+            <input type="number" id="align" class="parameter" style="width:40px;" step="1" min="0" max="99" value="1" data-default="1" onchange="replace_cube()"/>
+            <br>
+            perspective: 
+            <input type="number" id="perspective" class="parameter" style="width:50px;" step="1" min="0" max="999" value="2" data-default="2" onchange="replace_cube()"/>
+            <br>
+            borderwidth: 
+            <input type="number" id="borderwidth" class="parameter" style="width:40px; display:none;" step="1" min="0" max="20" value="10" data-default="10" onchange="replace_cube()"/>
+            <input type='checkbox' id="borderwidthdefault" checked onchange="setdisplay('borderwidth', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('borderwidth',currentdefaults['borderwidth']); replace_cube();"/>default
+            <br>
+            supercube: 
+            <input type="radio" name="supercube" id="supercubeon" onchange="setdisplay('supercubestuff', 'block'); setdefaultvalues(); replace_cube();"/>on
+            <input type="radio" name="supercube" id="supercube" class="parameter" data-default="0" checked onchange="setdisplay('supercubestuff', 'none'); setdefaultvalues(); replace_cube();"/>off
+            <br>
+          </div>
+          <hr style="border-style: groove; border-width: 2px;">
+          <a href="javascript:void(0)" id='label:buttonbarsettings' onclick="reverse('buttonbarsettings');"><b>Button Bar &#8631;</b></a>
+          <div id="buttonbarsettings" style="display: none;">
+            <hr>
+            butbgcolor: 
+            <input type="color" id="butbgcolor" class="parameter" value="#808080" data-default="#808080" style='display: none;' onchange="replace_cube();"/>
+            <input type='checkbox' id="butbgcolordefault" checked onchange="setdisplay('butbgcolor', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('butbgcolor',currentdefaults['butbgcolor']); replace_cube();" />default
+            <br>
+            slidercolor:
+            <input type="color" id="slidercolor" class="parameter" style="display: none;" value="#000000" data-default="#000000" onchange="replace_cube()"/>
+            <input type="checkbox" id="slidercolordefault" checked onchange="setdisplay('slidercolor', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('slidercolor',currentdefaults['slidercolor']); replace_cube();"/>default
+            <br>
+            troughcolor:
+            <input type="color" id="troughcolor" class="parameter" style="display: none;" value="#F0F0F0" data-default="#F0F0F0" onchange="replace_cube()"/>
+            <input type="checkbox" id="troughcolordefault" checked onchange="setdisplay('troughcolor', this.checked ? 'none' : 'inline'); setdefaultvalues(); setvalue('troughcolor',currentdefaults['troughcolor']); replace_cube();"/>default
+            <br>
+            clickprogress: 
+            <input type="radio" name="clickprogress" id="clickprogress" class="parameter" data-default="1" checked onchange="replace_cube();"/>on 
+            <input type="radio" name="clickprogress" id="clickprogressoff" onchange="replace_cube();"/>off
+            <br>
+            buttonbar: 
+            <select id="buttonbar" class="parameter" data-default="1" style="display: none;" onchange="replace_cube();">
+              <option value="0">0</option>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+            </select>
+            <input type="checkbox" id="buttonbardefault" checked onchange="setdisplay('buttonbar', this.checked ? 'none' : 'inline'); setdefaultvalues(); replace_cube();"/>default
+            <br>
+            buttonheight: 
+            <input type="number" id="buttonheight" class="parameter" style="width:40px;" step="1" min="9" max="25" value="13" data-default="13" onchange="replace_cube();"/>
+            <br>
+            butsymbolscale:
+            <input type="number" id="butsymbolscale" class="parameter" style="width:40px;" step="0.1" min="0.5" max="2.5" value="1" data-default="1" onchange="replace_cube();"/>
+            <br>
+          </div>
+          <hr style="border-style: groove; border-width: 2px;">
+          <a href="javascript:void(0)" id='label:hintsettings' onclick="reverse('hintsettings');"><b>Hint &#8631;</b></a>
+          <div id="hintsettings" style="display: none;">
+            <hr>
+            hint: 
+            <input type="number" id="hint" class="parameter" style="width:40px;" step="1" min="0" max="99" value="0" data-default="0" onchange="replace_cube();"/>
+            <br>
+            hinthoriz: 
+            <input type="number" id="hinthoriz" class="parameter" style="width:40px;" step="0.1" min="0.1" max="10" value="3.7" data-default="3.7" onchange="replace_cube();"/>
+            <br>
+            hintvert: 
+            <input type="number" id="hintvert" class="parameter" style="width:40px;" step="0.1" min="0.1" max="10" value="3.7" data-default="3.7" onchange="replace_cube();"/>
+            <br>
+            hintborder: 
+            <input type="radio" name="hintborder" id="hintborderon" onchange="replace_cube();"/>on
+            <input type="radio" name="hintborder" id="hintborder" class="parameter" data-default="0" checked onchange="replace_cube();"/>off 
+            <br>
+          </div>
+          <hr style="border-style: groove; border-width: 2px;">
+          <a href="javascript:void(0)" id='label:movesettings' onclick="reverse('movesettings');"><b>Move &#8631;</b></a>
+          <div id="movesettings" style="display: none;">
+            <hr>
+            move
+            <br> 
+            <textarea id="move" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none" onchange="setdefaultvalues(); replace_cube();"></textarea>
+            <br>
+            movetext: 
+            <input type="number" id="movetext" class="parameter" style="width:40px; display:none;" step="1" min="0" max="6" value="0" data-default="0" onchange="replace_cube();"/>
+            <input type='checkbox' id="movetextdefault" checked onchange="setdisplay('movetext', this.checked ? 'none' : 'inline'); setdefaultvalues(); replace_cube();"/>default
+            <text id='movetextalert' style='font-size: 12px; color: red; display: none;'>Not supported for this cube size</text>
+            <br>
+            movetextspace: 
+            <input type="radio" name="movetextspace" id="movetextspace" class="parameter" data-default="1" checked onchange="replace_cube();"/>on
+            <input type="radio" name="movetextspace" id="movetextspaceoff" onchange="replace_cube();"/>off 
+            <br>
+            yz:
+            <div id='yzoptions' style='display:none;'>
+              <input type="number" id="yz" class="parameter" style="width:30px;" step="1" min="0" max="1" value="0" data-default="0" onchange="replace_cube();"/>
+            </div>
+            <input type='checkbox' id="yzdefault" checked onchange="setdisplay('yzoptions', this.checked ? 'none' : 'inline'); setdefaultvalues(); replace_cube()"/>default
+            <br>
+            sign: 
+            <input type="radio" name="sign" id="signon" onchange="check('wca',true); replace_cube()"/>on
+            <input type="radio" name="sign" id="sign" class="parameter" data-default="0" checked onchange="replace_cube()"/>off 
+            <br>
+            wca: 
+            <input type="radio" name="wca" id="wcaon" onchange="check('sign',true); replace_cube();"/>on
+            <input type="radio" name="wca" id="wca" class="parameter" data-default="0" checked onchange="replace_cube();"/>off 
+            <br>
+            <a href="javascript:void(0)" id="label:showinitmove" onclick="reverse('showinitmove');"><u>initmove &#8631;</u></a>
+            <br>
+            <div id='showinitmove' style='display: none;'> 
+              <textarea id="initmove" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none" onchange="replace_cube();"></textarea>
+              <br>
+            </div>
+            <a href="javascript:void(0)" id="label:showinitrevmove" onclick="reverse('showinitrevmove');"><u>initrevmove &#8631;</u></a>
+            <br>
+            <div id='showinitrevmove' style='display: none;'> 
+              <textarea id="initrevmove" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none" onchange="replace_cube();"></textarea>
+              <br>
+            </div>
+            <a href="javascript:void(0)" id="label:showdemo" onclick="reverse('showdemo');"><u>demo &#8631;</u></a>
+            <br>
+            <div id='showdemo' style='display: none;'> 
+              <textarea id="demo" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none" onchange="replace_cube();"></textarea>
+              <br>
+            </div>
+            metric: 
+            <input type="number" id="metric" class="parameter" style="width:30px;" step="1" min="0" max="3" value="0" data-default="0" onchange="replace_cube();"/>
+            <br>
+            counter: 
+            <input type="radio" name="counter" id="counter" class="parameter" data-default="1" checked onchange="replace_cube();"/>on
+            <input type="radio" name="counter" id="counteroff" onchange="replace_cube();"/>off 
+            <br>
+            fonttype: 
+            <input type="radio" name="fonttype" id="fonttype" class="parameter" data-default="1" checked onchange="replace_cube();"/>outlined
+            <input type="radio" name="fonttype" id="fonttypeoff" onchange="replace_cube();"/>no outline
+            <br>
+            textsize: 
+            <input type="number" id="textsize" class="parameter" style="width:40px;" step="1" min="5" max="40" value="12" data-default="12" onchange="replace_cube();"/>
+            <br>
+            scramble: 
+            <input type="number" id="scramble" class="parameter" style="width:30px;" step="1" min="0" max="2" value="0" data-default="0" onchange="setdefaultvalues(); replace_cube();"/>
+            <br>
+            randmoves: 
+            <input type="number" id="randmoves" class="parameter" style="width:30px;" step="1" min="0" value="0" data-default="0" onchange="replace_cube();"/>
+            <br>
+          </div>
+          <hr style="border-style: groove; border-width: 2px;">
+          <a href="javascript:void(0)" id='label:faceletssettings' onclick="reverse('faceletssettings');"><b>Faces &#8631;</b></a>
+          <div id="faceletssettings" style="display: none;"> 
+            <hr>
+            <div id='faceletsshow'>
+              facelets:
+              <input id='faceletsdefault' type="checkbox" checked onchange="setdisplay('showcolorscheme', this.checked ? 'block' : 'none'); updatecolor(); unfold_cube(); replace_cube();"/>default
+              <br>
+              <textarea id="facelets" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none; display: none;"></textarea>
+            </div>
+            <div id='setfacelets' style='display: none;'>
+              <br>
+              <table class='opencube'>
+                <tbody>
+                  <tr>
+                    <td>
+                    </td>
+                    <td id='Uface' class='opencube'>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td id='Lface' class='opencube'>
+                    </td>
+                    <td id='Fface' class='opencube'>
+                    </td>
+                    <td id='Rface' class='opencube'>
+                    </td>
+                    <td id='Bface' class='opencube'>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                    </td>
+                    <td id='Dface' class='opencube'>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <br>
+            </div>
+            <div id='showcolorscheme'>
+              colorscheme:
+              <input id='colorschemedefault' type="checkbox" checked onchange="setdisplay('faceletsshow', this.checked ? 'block' : 'none'); dopallet(); unfold_colorscheme(); updatecolor(); replace_cube();"/>default
+              <br>
+              <input type="text" id="colorscheme" class="parameter" value="" data-default="" style="width:60px; display: none;"/>
+              <div id='setcolorscheme' style='display: none;'>
+                <br>
+                
+                  <table class='opencube'>
+                    <tbody>
+                      <tr>
+                        <td>
+                        </td>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Uface' data-face='w' onclick="changecolor('CS_Uface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Lface' data-face='g' onclick="changecolor('CS_Lface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Fface' data-face='o' onclick="changecolor('CS_Fface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Rface' data-face='b' onclick="changecolor('CS_Rface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Bface' data-face='r' onclick="changecolor('CS_Bface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                        </td>
+                        <td class="face" style="font-size: 50px;">
+                          <a href="javascript:void(0)" id='CS_Dface' data-face='y' onclick="changecolor('CS_Dface'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                        </td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                
+                <br>
+              </div>
+            </div>
+            <div id='showpallet' style="display: none;">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    </td>
+                    <td>
+                        Selection:&nbsp;<text id="selectedindex">k</text>&nbsp;-&nbsp;<text id="selectedcolor" style="font-size: 12px; background: #000000; border: 1px solid black;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style='text-align: right;'>
+                      <br>
+                      Pallete
+                    </td>
+                    <td id='pallet'>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            colors:
+            <input type="checkbox" id="colorsdefault" checked onchange="usercolors(); replace_cube()"/>default
+            <br>
+            <div id="colortable" style="display: none; text-align: left;">
+              <input type="text" id="colors" class="parameter" value="" data-default="" style="display: none;"/>
+              <br>
+              0: <input type="color" id="color0" data-default="#FF8040" value="#FF8040" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              1: <input type="color" id="color1" data-default="#FF0000" value="#FF0000" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              2: <input type="color" id="color2" data-default="#00FF00" value="#00FF00" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              3: <input type="color" id="color3" data-default="#0000FF" value="#0000FF" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              4: <input type="color" id="color4" data-default="#999999" value="#999999" onchange="updatecolor(); replace_cube();"/>
+              <br>
+              <br>
+              5: <input type="color" id="color5" data-default="#AAAA44" value="#AAAA44" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              6: <input type="color" id="color6" data-default="#BB7744" value="#BB7744" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              7: <input type="color" id="color7" data-default="#994444" value="#994444" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              8: <input type="color" id="color8" data-default="#447744" value="#447744" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              9: <input type="color" id="color9" data-default="#004477" value="#004477" onchange="updatecolor(); replace_cube();"/>&nbsp;
+              <br>
+              <br>
+            </div>
+            <div id="supercubestuff" style="display: none;">
+              scw: 
+              <input type="number" id="scw" class="parameter" style="width:30px;" step="1" min="0" max="2" value="0" data-default="0" onchange="dopallet(); updatecolor();replace_cube();"/>
+              <br>
+              superfacelets:
+              <input id='superfaceletsdefault' type="checkbox" checked onchange="unfold_supercube(); replace_cube();"/>default
+              <br>
+              <textarea id="superfacelets" class="parameter" data-default="" rows="5" cols="40" autocomplete="off" style="resize: none; display: none;"></textarea>
+              <div id='setsuperfacelets' style='display: none;'>
+                <br>
+                <table class='opencube' style="border-spacing: 5px; width: 100%">
+                  <tbody>
+                    <tr>
+                      <td style="width: 25%">
+                      </td>
+                      <td id='SC_Uface' class='opencube' style="width: 25%">
+                      </td>
+                      <td style="width: 25%">
+                      </td>
+                      <td style="width: 25%">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td id='SC_Lface' class='opencube' style="width: 25%">
+                      </td>
+                      <td id='SC_Fface' class='opencube' style="width: 25%">
+                      </td>
+                      <td id='SC_Rface' class='opencube' style="width: 25%">
+                      </td>
+                      <td id='SC_Bface' class='opencube' style="width: 25%">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 25%">
+                      </td>
+                      <td id='SC_Dface' class='opencube' style="width: 25%">
+                      </td>
+                      <td colspan="2" style="vertical-align: middle; width: 50%">
+                        Click on arrows to turn them.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <br>
+              </div>
+            </div>
+            gabbacolors: 
+            <input type="radio" name="gabbacolors" id="gabbacolorson" onchange="setdefaultvalues(); dopallet(); updatecolor(); replace_cube();"/>on
+            <input type="radio" name="gabbacolors" id="gabbacolors" class="parameter" data-default="0" checked onchange="setdefaultvalues(); dopallet(); updatecolor(); replace_cube();"/>off 
+            <br>
+          </div>
+          <hr style="border-style: groove; border-width: 2px;">
+          <input type="button" value="Refresh page" onclick="location.reload(true);" />
+        </div>
+        <div class="coluna-conteudo">
+          <div id="cube" style="width:400px; height:400px;"></div>
+          <br>
+          <a href="javascript:void(0)" class="tabbtn" style="background-color:black; color:white; border:solid; border-color:black; border-width:1px;" onclick="openTab(event, 'htmlcode'); replace_cube();"><b>&nbsp;HTML code&nbsp;</b></a>
+	        &nbsp;
+	        <a href="javascript:void(0)" class="tabbtn" style="background-color:lightgray; color:gray; border-color:black; border:solid; border-width:1px;" onclick="openTab(event, 'animcubetxt'); replace_cube();"><b>&nbsp;Simplified config file&nbsp;</b></a>
+	        <div id="htmlcode" class="tabs">
+            <div id="texto" style="font-family: monospace; font-size: 15px; border: solid; border-width: 1px; overflow-wrap: break-word;">
+		          <br>      
+              &lt;script src="AnimCube3.js">&lt;/script><br>
+		          <br>
+              &lt;div style="width:400px;height:400px;"><br>
+              &lt;script><br>
+              AnimCube3("")<br>
+              &lt;/script><br>
+		          &lt;/div><br>
+		          <br>
+	          </div>
+          </div>
+	        <div id="animcubetxt" class="tabs" style="display:none;">
+	          <div id="configtext" style="font-family: monospace; font-size: 15px; border: solid; border-width: 1px; overflow-wrap: break-word;">
+		          &nbsp;<br>
+		          &nbsp;<br>
+ 	          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      let defaultvalues = {};
+      // we get the default values from parameter class and store in a hash
+      let param_class = document.querySelectorAll('.parameter');
+      let parameters = Array.from(param_class).map(el => el.id).filter(id => id !== "");
+      for (let i=0; i<parameters.length; i++) {
+        defaultvalues[parameters[i]] = getattrib(parameters[i],'data-default');
+      }
+      // currentdefaults can change but defaults not
+      let currentdefaults = {...setdependentdefaults (defaultvalues)};
+
+      var acjs_removeListeners = [];
+      AnimCube3("id=cube");
+
+      dopallet();
+      dotable();
+
+      // function to handle the cube apparence and respective html text      
+      function replace_cube() {
+        let params='';
+        let saida = '<br>'
+        let movetextint = parseInt(getvalue('movetext'),10);
+        let configfile = parseConfigFile(getvalue('config'));
+        let config = getvalue('config')!='' ? '&'+getvalue('config').replace(/\n/g,'&') : '';
+                                
+        document.getElementById('cube').style = 'width:'+getvalue('width')+'px;height:'+getvalue('height')+'px';
+        
+        params += getvalue('bgcolor').toLowerCase() != currentdefaults['bgcolor'].toLowerCase() && !checked('bgcolordefault') ? '&bgcolor='+getvalue('bgcolor').replace('#','') : '';
+        params += getvalue('cubecolor').toLowerCase() !=currentdefaults['cubecolor'].toLowerCase() && !checked('cubecolordefault') ? '&cubecolor='+getvalue('cubecolor').replace('#','') : '';
+        params += !checked('butbgcolordefault') && getvalue('butbgcolor').toLowerCase() != currentdefaults['butbgcolor'].toLowerCase() ? '&butbgcolor='+getvalue('butbgcolor').replace('#','') : '';
+        params += !checked('slidercolordefault') && getvalue('slidercolor').toLowerCase() != currentdefaults['slidercolor'].toLowerCase() ? '&slidercolor='+getvalue('slidercolor').replace('#','') : '';
+        params += !checked('troughcolordefault') && getvalue('troughcolor').toLowerCase() != currentdefaults['troughcolor'].toLowerCase() ? '&troughcolor='+getvalue('troughcolor').replace('#','') : '';
+        params += checked('clickprogressoff') && currentdefaults['clickprogress']=='1' ? '&clickprogress=0' : '';
+        params += !checked('clickprogressoff') && currentdefaults['clickprogress']=='0' ? '&clickprogress=1' : '';
+        params += checked('snapon') ? '&snap=1' : '';
+        //params += !checked('snapon') && currentdefaults['snap']=='1' ? '&snap=0' : '';
+        params += !checked('buttonbardefault') && getvalue('buttonbar')!=currentdefaults['buttonbar'] ? '&buttonbar='+getvalue('buttonbar') : '';
+        params += getvalue('buttonheight')!=currentdefaults['buttonheight'] ? '&buttonheight='+getvalue('buttonheight') : '';
+        params += getvalue('butsymbolscale')!=currentdefaults['butsymbolscale'] ? '&butsymbolscale='+getvalue('butsymbolscale') : '';
+        params += checked('repeatoff') && currentdefaults['repeat']=='1' ? '&repeat=0' : '';
+        params += !checked('repeatoff') && currentdefaults['repeat']=='0' ? '&repeat=1' : '';
+        params += checked('editoff') && currentdefaults['repeat']=='1' ? '&edit=0' : '';
+        params += !checked('editoff') && currentdefaults['repeat']=='0' ? '&edit=1' : '';
+        params += getvalue('speed')!=currentdefaults['speed'] ? '&speed='+getvalue('speed') : '';
+        params += getvalue('doublespeed')!=currentdefaults['doublespeed'] ? '&doublespeed='+getvalue('doublespeed') : '';
+        params += getvalue('position').toLowerCase()!=currentdefaults['position'] && getvalue('position')!= '' && !checked('positiondefault') ? '&position='+getvalue('position') : '';
+        params += getvalue('scale')!=currentdefaults['scale'] ? '&scale='+getvalue('scale') : '';
+        params += getvalue('align')!=currentdefaults['align'] ? '&align='+getvalue('align') : '';
+        params += getvalue('hint')!=currentdefaults['hint'] ? '&hint='+getvalue('hint') : '';
+        params += getvalue('hinthoriz')!=currentdefaults['hinthoriz'] ? '&hinthoriz='+getvalue('hinthoriz') : '';
+        params += getvalue('hintvert')!=currentdefaults['hintvert'] ? '&hintvert='+getvalue('hintvert') : '';
+        params += checked('hintborderon') && currentdefaults['hintborder']=='0' ? '&hintborder=1' : '';
+        params += !checked('hintborderon') && currentdefaults['hintborder']=='1' ? '&hintborder=0' : '';
+        params += getvalue('perspective')!=currentdefaults['perspective'] ? '&perspective='+getvalue('perspective') : '';
+        params += !checked('borderwidthdefault') && getvalue('borderwidth')!=currentdefaults['borderwidth'] ? '&borderwidth='+getvalue('borderwidth') : '';
+        params += getvalue('move')!='' ? '&move='+getvalue('move') : '';
+        params += !checked('movetextdefault') && getvalue('movetext')!=defaultvalues['movetext'] ? '&movetext='+getvalue('movetext') : '';
+        setdisplay('movetextalert', !checked('movetextdefault') && movetextint>1 && movetextint<5 && getvalue('cubesize')!='3' ? 'block' : 'none');
+        params += checked('movetextspaceoff') && currentdefaults['movetextspace']!='0' ? '&movetextspace=0' : '';
+        params += !checked('movetextspaceoff') && currentdefaults['movetextspace']!='1' ? '&movetextspace=1' : '';
+        params += !checked('yzdefault') && getvalue('yz')!=currentdefaults['yz'] ? '&yz='+getvalue('yz') : '';
+        params += checked('signon') && currentdefaults['sign']!='1' ? '&sign=1' : '';
+        params += !checked('signon') && currentdefaults['sign']!='0' ? '&sign=0' : '';
+        params += checked('wcaon') && currentdefaults['wca']!='1' ? '&wca=1' : '';
+        params += !checked('wcaon') & currentdefaults['wca']!='0' ? '&wca=0' : '';
+        params += getvalue('initmove')!=currentdefaults['initmove'] ? '&initmove='+getvalue('initmove') : '';
+        params += getvalue('initrevmove')!=currentdefaults['initrevmove'] ? '&initrevmove='+getvalue('initrevmove') : '';
+        params += getvalue('demo')!=currentdefaults['demo'] ? '&demo='+getvalue('demo') : '';
+        params += getvalue('metric')!=currentdefaults['metric'] ? '&metric='+getvalue('metric') : '';
+        params += checked('counteroff') && currentdefaults['counter']!='0' ? '&counter=0' : '';
+        params += !checked('counteroff') && currentdefaults['counter']!='1' ? '&counter=1' : '';
+        params += checked('fonttypeoff') && currentdefaults['fonttype']!='0' ? '&fonttype=0' : '';
+        params += !checked('fonttypeoff') && currentdefaults['fonttype']!='1' ? '&fonttype=1' : '';
+        params += getvalue('textsize')!=currentdefaults['textsize'] ? '&textsize='+getvalue('textsize') : '';
+        params += !checked('faceletsdefault') && gethtml('facelets')!=currentdefaults['facelets'] ? '&facelets='+gethtml('facelets') : ''; 
+        params += !checked('colorschemedefault') && getvalue('colorscheme')!=currentdefaults['colorscheme'] && checked('faceletsdefault') ? '&colorscheme='+getvalue('colorscheme') : '';
+        if (!checked('colorsdefault')) {
+          let c = '';
+          for (let i=0; i<10; i++) {
+            c += getvalue('color'+i.toString()).replace('#','');
+          }
+          if (c != currentdefaults['colors']) {
+            params += '&colors='+c;
+          }
+        } 
+        params += checked('supercubeon') && currentdefaults['supercube']=='0' ? '&supercube=1' : '';
+        params += !checked('supercubeon') && currentdefaults['supercube']=='1' ? '&supercube=0' : '';
+        params += checked('supercubeon') && getvalue('superfacelets')!=currentdefaults['superfacelets'] && !checked('superfaceletsdefault') ? '&superfacelets='+getvalue('superfacelets') : '';
+        params += checked('supercubeon') && getvalue('scw')!=currentdefaults['scw'] ? '&scw='+getvalue('scw') : '';
+        params += checked('gabbacolorson') && currentdefaults['gabbacolors']!='1' ? '&gabbacolors=1' : '';
+        params += !checked('gabbacolorson') && currentdefaults['gabbacolors']!=='0' ? '&gabbacolors=0' : '';
+        params += getvalue('scramble')!=currentdefaults['scramble'] ? '&scramble='+getvalue('scramble') : '';
+        params += getvalue('randmoves')!=currentdefaults['randmoves'] ? '&randmoves='+getvalue('randmoves') : '';
+        
+        acjs_removeListeners['cube']();
+        switch (getvalue('cubesize')) {
+          case '2':
+            AnimCube2('id=cube'+config+params);
+            break;
+          case '3':
+            AnimCube3('id=cube'+config+params);
+            break;
+          case '4':
+            AnimCube4('id=cube'+config+params);
+            break;
+          case '5':
+            AnimCube5('id=cube'+config+params);
+            break;
+          case '6':
+            AnimCube6('id=cube'+config+params);
+            break;
+          case '7':
+            AnimCube7('id=cube'+config+params);
+            break;
+        }
+        
+        let configtext = '';
+	      if (params!='' || getvalue('config')!='') {
+		      let urlparams = new URLSearchParams(params);
+          let hashparams = Object.fromEntries(urlparams);
+          delete hashparams.config;
+          let final = {...configfile, ...hashparams};
+          configtext = Object.entries(final).map(([chave, valor]) => `${chave}=${valor}`);
+          configtext = configtext.join('<br>');
+		      configtext = configtext=='' ? '&nbsp;<br>&nbsp;<br>' : configtext;
+		      params = getvalue('config')!='' ? '&config='+getvalue('configfilename')+params : params;
+		      params = params.replace('&','');
+	      }
+	      
+        sethtml('texto', saida+'&lt;script src="AnimCube'+getvalue('cubesize')+'.js">&lt;/script><br>\
+                  <br>\
+                  &lt;div style="width:'+getvalue('width')+'px;height:'+getvalue('height')+'px;"><br>\
+                  &lt;script><br>\
+                  AnimCube'+getvalue('cubesize')+'("'+params+'")<br>\
+                  &lt;/script><br>\
+		              &lt;/div><br>');
+        
+        sethtml('configtext', '&nbsp;<br>'+configtext+'<br><br>');        
+      }
+
+      // function to set current default values from user config file
+      function setdefaultvalues(){
+        let configfile = parseConfigFile(getvalue('config'));
+        currentdefaults = {...setdependentdefaults(defaultvalues)};
+        for (let chave in configfile) {
+          if (currentdefaults.hasOwnProperty(chave)) {
+            let value = defaultvalues[chave];
+            if (chave.endsWith('color')) {
+              if (checkcolor(configfile[chave])) {
+                value = '#'+configfile[chave];
+              }
+            } else {
+              value = configfile[chave];
+            }
+            currentdefaults[chave] = value;           
+          }
+        }
+      }
+
+      // some default values are dependent on others
+      function setdependentdefaults (pairs) {
+        // enter hash of defaults and output a new hash
+        pairs['butbgcolor'] = pairs['bgcolor'];
+        if (checked('slidercolordefault')) {
+          pairs['slidercolor'] = colorAverage(pairs['bgcolor'])<128 ? '#ffffff' : '#000000';
+          setvalue('slidercolor',pairs['slidercolor']);
+        } else { 
+          pairs['slidercolor'] = colorAverage(getvalue('bgcolor'))<128 ? '#ffffff' : '#000000';
+        }
+        if (checked('troughcolordefault')) {
+          pairs['troughcolor'] = darker(pairs['bgcolor']);
+          setvalue('troughcolor',pairs['troughcolor']);
+        } else {
+          pairs['troughcolor'] = darker(getvalue('bgcolor')); 
+        }
+        if (checked('buttonbardefault')) {
+          pairs['buttonbar'] = pairs['move']!=='' || pairs['scramble']!=='' || getvalue('move')!='' || getvalue('scramble')!='' ? '1' : '2';
+          setvalue('buttonbar',pairs['buttonbar']);
+        } else {
+          setvalue('buttonbar',pairs['buttonbar']);
+        }
+        if (checked('borderwidthdefault')) {
+          pairs['borderwidth'] = pairs['supercube']=='1' || checked('supercubeon') || pairs['gabbacolors']=='1' || checked('gabbacolorson') ? '6' : '10';
+          setvalue('borderwidth',pairs['borderwidth']);
+        } else {
+          setvalue('borderwidth',pairs['borderwidth']);
+        }
+        return pairs;
+      }
+      
+      // show or hide menu folders and flip the visual arrow
+      function reverse(nome) {
+        if (getdisplay(nome) == 'none') {
+          setdisplay(nome, 'block');
+          sethtml('label:'+nome, gethtml('label:'+nome).replace('↷','↻'));
+        }
+        else {
+          setdisplay(nome, 'none');
+          sethtml('label:'+nome, gethtml('label:'+nome).replace('↻','↷'));
+        }
+      }
+
+      // unfold or fold the 2D cube with facelets
+      function unfold_cube() {
+        dotable();
+        if (!checked('faceletsdefault')) {
+          setfacelets();
+          setdisplay('setfacelets', 'block');
+          setdisplay('showpallet', 'block');
+        } else {
+            setdisplay('setfacelets', 'none');
+            if (!checked('colorschemedefault')) {
+              setdisplay('showpallet', 'block');
+            } else {
+              setdisplay('showpallet', 'none');
+            }
+        }
+      }
+
+      // unfold or fold the 2D cube colorscheme faces
+      function unfold_colorscheme() {
+        setcolorscheme();
+        if (!checked('colorschemedefault')) {
+          setdisplay('setcolorscheme', 'block');
+          setdisplay('showpallet', 'block');
+        } else {
+            setdisplay('setcolorscheme', 'none');
+            if (!checked('faceletsdefault')) {
+              setdisplay('showpallet', 'block');
+            } else {
+              setdisplay('showpallet', 'none');
+            }
+        }
+      }
+
+      // unfold or fold the 2D supercube facelets
+      function unfold_supercube() {
+        dosupertable();
+        if (!checked('superfaceletsdefault')) {
+          setsuperfacelets();
+          setdisplay('setsuperfacelets', 'block');
+          } else {
+            sethtml('superfacelets', '');
+            setdisplay('setsuperfacelets', 'none');
+          }
+      }
+
+      // builds the table of the 2D cube with facelets
+      function dotable() {
+        let num = parseInt(getvalue('cubesize'),10);
+        let table ='';
+        let faces = ['Uface','Dface','Fface','Bface','Lface','Rface'];
+        let cores = {};
+        let facelets = [];
+        let labels = '0123456789wyorgbldmcpnk*';
+        let esq = 'wyorgb';
+        let index = 0;
+        if (currentdefaults['colorscheme'].length == 6 && checkallin(currentdefaults['colorscheme'],labels)) {
+          esq = currentdefaults['colorscheme'];
+        }
+        if (currentdefaults['facelets'].length == num*num*6 && checkallin(currentdefaults['facelets'],labels)) {
+          facelets = currentdefaults['facelets'];
+        } else {
+          for (let f=0; f<6; f++) {
+            for (let i=0; i<num*num; i++) {
+              facelets[f*num*num+i] = esq[f];
+            }
+          }
+        sethtml('facelets', esq);
+        }
+        for (let i=0; i<labels.length; i++) {
+          cores[labels[i]] = getbackground('pallet-'+labels[i]);
+        }
+        for (let f=0; f<6;f++) {
+          table = '<table class="opencube">\
+                <tbody>';
+          for (let i=1; i<=num; i++) {
+            table += '<tr>';
+            for (let j=1; j<=num; j++) {
+              index = f*num*num + (i-1)*num + (j-1);
+              table += '<td class="face" style="font-size: '+(10*7/num).toString()+'px;"><a href="javascript:void(0)" id="'+faces[f]+'lin'+i.toString()+'col'+j.toString()+'" data-face="'+facelets[index]+'" style="background: '+cores[facelets[index]]+';" onclick="changecolor(\''+faces[f]+'lin'+i.toString()+'col'+j.toString()+'\'); replace_cube();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>';
+            }
+            table += '</tr>';
+          }
+          table += '</tbody>\
+            </table>';
+          sethtml(faces[f], table);
+        }
+      }
+
+      // builds the table of the 2D supercube facelets
+      function dosupertable() {
+        let num = parseInt(getvalue('cubesize'),10);
+        let table ='';
+        let tab = '';
+        let faces = ['SC_Uface','SC_Dface','SC_Fface','SC_Bface','SC_Lface','SC_Rface'];
+        let sfacelets = '';
+        if (currentdefaults['superfacelets'].length == num*num*6 && checkallin(currentdefaults['superfacelets'],'0123')) {
+          sfacelets = currentdefaults['superfacelets'];
+        } else {
+          for (let f=0; f<6; f++) {
+            for (let i=0; i<num*num; i++) {
+              sfacelets += '0';
+            }
+          }
+        }
+        for (let f=0; f<6;f++) {
+          table = '<table class="opencube" style="width: 100%">\
+                <tbody>';
+          for (let i=0; i<num; i++) {
+            table += '<tr>';
+            for (let j=0; j<num; j++) {
+              table += '<td class="face" style="font-size: '+(12*7/num).toString()+'px; text-align: center; background: grey;"><a href="javascript:void(0)" id="'+faces[f]+'lin'+(i+1).toString()+'col'+(j+1).toString()+'" data-face="'+sfacelets[f*num*num+i*num+j]+'" style="color: white;" onclick="changearrow(\''+faces[f]+'lin'+(i+1).toString()+'col'+(j+1).toString()+'\'); replace_cube();">';
+              switch (sfacelets[f*num*num+i*num+j]) {   
+                case '1': table +='⇒';
+                break;
+                case '2': table += '&nbsp;⇓&nbsp;';
+                break;
+                case '3': table += '⇐';
+                break;
+                default: table += '&nbsp;⇑&nbsp;';
+              }
+            }
+            table += '</a></td>\
+                    </tr>';
+          }
+          table += '</tbody>\
+            </table>';
+          sethtml(faces[f], table);
+        }
+      }
+
+      // used to changecolors by the user (colors from 0 to 9)
+      function changecolor(local) {
+        setbackground(local, getbackground('selectedcolor'));
+        setattrib(local, 'data-face', gethtml('selectedindex'));
+        if (!checked('faceletsdefault')) {
+          setfacelets();
+        }
+        if (!checked('colorschemedefault')) {
+          setcolorscheme();
+        }
+      }
+
+      // used to change arrow directions in the supercube facelets
+      function changearrow(local) {
+        let arrow = ['&nbsp;⇑&nbsp;', '⇒', '&nbsp;⇓&nbsp;', '⇐'];
+        let num = parseInt(getattrib(local, 'data-face'),10);
+        num = num < 3 ? num += 1 : 0;
+        setattrib(local, 'data-face', num);
+        sethtml(local, arrow[num]);
+        if (!checked('superfaceletsdefault'))
+          setsuperfacelets();
+      }
+
+      // used to set the current pallet of colors
+      function dopallet() {
+        let colors = [];
+        let table = '';
+        let labels = '0123456789wyorgbldmcpnk*';
+        let configcolors = [];
+        let temp = '';
+        for (let i=0; i<10; i++) {
+          setvalue('color'+i.toString(), getattrib('color'+i.toString(),'data-default'));
+        }
+        if (currentdefaults['colors'].length % 6 == 0 && currentdefaults['colors'].length <= 60) {
+          let parts = currentdefaults['colors'].length / 6;
+          for (let p=0; p<parts; p++) {
+            for (let i=0; i<6; i++) {
+              temp += currentdefaults['colors'][p*parts+i];
+            }
+            if (checkcolor(temp)) {
+              configcolors[p] = temp;
+            } else {
+              configcolors = [];
+              break;
+            }
+            temp = '';
+          }
+        }
+        for (let i=0; i<configcolors.length; i++) {
+            setvalue('color'+i.toString(),'#'+configcolors[i]);
+        }
+        for (let i=0; i<10; i++) {
+          colors[i] = getvalue('color'+i.toString());
+        }
+        colors[10] = checked('supercubeon') && getvalue('scw')=='1' ? '#000000' : '#ffffff';  // W - white or K - black for supercube scw=1
+        colors[11] = '#ffff00';  // Y - yellow
+        colors[12] = '#ff6020';  // O - orange
+        colors[13] = '#d00000';  // R - red
+        colors[14] = '#009000';  // G - green
+        colors[15] = '#2040d0';  // B - blue
+        colors[16] = '#b0b0b0';  // L - light gray
+        colors[17] = '#505050';  // D - dark gray
+        colors[18] = '#ff00ff';  // M - magenta
+        colors[19] = '#00ffff';  // C - cyan
+        colors[20] = '#ffa0c0';  // P - pink
+        colors[21] = '#20ff10';  // N - light green
+        colors[22] = '#000000';  // K - black
+        colors[23] = '#808080';  // * - gray
+        if (checked('gabbacolorson')) {
+          if (checked('supercubeon')) {
+            colors[11] = '#fdcf00'; // Y - yellow
+                colors[12] = '#fd4e0a'; // O - orange
+                colors[13] = '#93000d'; // R - red
+                colors[14] = '#00702d'; // G - green
+                colors[15] = '#00347a'; // B - blue
+          } else {
+            colors[11] = '#ffd90a'; // 
+            colors[12] = '#ff4f0b'; // O
+            colors[13] = '#9e0b19'; // R
+            colors[14] = '#0b7d39'; // G
+            colors[15] = '#0b4186'; // B
+          }
+        }
+        table = '<table style="padding: 5px; border-spacing: 5px;">\
+                  <tbody>';
+        for (let i = 0; i < 6; i++) {
+              table += '<tr>';
+              for (let j=0; j<4; j++) {
+                table += '<td style="width: 50px; text-align: left; font-size: 12px;">'+labels[4*i+j]+': <a href="javascript:void(0)" id="pallet-'+labels[4*i+j]+'" style="background: '+colors[4*i+j]+'; border: 1px solid black;" onclick="selectcolor(\''+labels[4*i+j]+'\',\''+colors[4*i+j]+'\')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>';
+              }
+              table += '</tr>';
+        }
+        table += '</tbody>\
+                </table>';
+        sethtml('pallet', table);
+      }
+
+      // used to select a color by the user
+      function selectcolor(index,color) {
+        sethtml('selectedindex', index);
+        setbackground('selectedcolor', color);
+      }
+
+      // used to update colors of 2D cube facelets or colorscheme
+      function updatecolor() {
+        let num = parseInt(getvalue('cubesize'),10);
+        let faces = ['Uface','Dface','Fface','Bface','Lface','Rface'];
+        let index = '';
+        //update pallet
+        for (let i=0; i<10; i++) {
+          setvalue('pallet-'+i.toString(),getvalue('color'+i.toString()));
+          setbackground('pallet-'+i.toString(), getvalue('color'+i.toString()));
+        }
+        for (let f=0; f<6;f++) {
+          //update colorscheme faces if colorschemedefault is not set
+          //if (!checked('colorschemedefault')) {
+            index = getattrib('CS_'+faces[f], 'data-face');
+            setbackground('CS_'+faces[f], getbackground('pallet-'+index));
+          //}
+          //update facelets if faceletsdefault is not set
+	        //if (!checked('faceletsdefault')) {
+            for (let i=1; i<=num; i++) {
+              for (let j=1; j<=num; j++) {
+                index = getattrib(faces[f]+'lin'+i.toString()+'col'+j.toString(), 'data-face');
+                setbackground(faces[f]+'lin'+i.toString()+'col'+j.toString(), getbackground('pallet-'+index));
+              }
+            }
+	        //}
+        }
+        setbackground('selectedcolor', getbackground('pallet-'+gethtml('selectedindex')));
+      }
+
+      // open the user defined pallet of colors (colors 0 to 9)
+      function usercolors() {
+        if (!checked('colorsdefault')) {
+          setdisplay('colortable', 'block');
+        } 
+        else {
+          let temp = [];
+          for (let i=0; i<10; i++) {
+            temp[i] = getattrib('color'+i.toString(), 'data-default');
+          }
+          if (currentdefaults['colors'].length % 6 == 0 && currentdefaults['colors'].length <= 60) {
+            let parts = currentdefaults['colors'].length / 6;
+            for (let p=0; p<parts; p++) {
+              for (let i=0; i<6; i++) {
+                temp[i] = currentdefaults['colors'][p*parts+i];
+              }
+            }
+          }
+          for (let i=0; i<10; i++) {
+            setvalue('color'+i.toString(), '#'+temp[i]);
+          }
+          setdisplay('colortable', 'none');
+          dopallet();
+          if (!checked('faceletsdefault') || !checked('colorschemedefault'))
+            updatecolor();
+        }
+      }
+
+      // get the facelets of the 2D cube and store in facelets
+      function setfacelets() {
+        let facelets = '';
+        let num = parseInt(getvalue('cubesize'),10);
+        let f=0;
+        for (let l=num; l>0; l--) {
+          for (let c=1; c<(num+1); c++) {
+            facelets += getattrib('Ufacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        let dfb=['D','F','B']
+        for (let i=0; i<3;i++) {
+          for (let c=1; c<(num+1); c++) {
+            for (let l=1; l<(num+1); l++) {
+              facelets += getattrib(dfb[i]+'facelin'+l.toString()+'col'+c.toString(), 'data-face');
+            }
+          }
+        }
+        for (let l=1; l<(num+1); l++) {
+          for (let c=num; c>0; c--) {
+            facelets += getattrib('Lfacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        for (let c=1; c<(num+1); c++) {
+          for (let l=1; l<(num+1); l++) {
+            facelets += getattrib('Rfacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        sethtml('facelets', facelets);
+      }
+
+      // set the faces of the 2D cube colorscheme
+      function setcolorscheme () {
+        let faces = ['CS_Uface','CS_Dface','CS_Fface','CS_Bface','CS_Lface','CS_Rface'];
+        let labels = '0123456789wyorgbldmcpnk*';
+        let esq = 'wyorgb';
+        if (currentdefaults['colorscheme'].length == 6 && checkallin(currentdefaults['colorscheme'], labels)) {
+          esq = currentdefaults['colorscheme'];
+        }
+        if (!checked('colorschemedefault')) {
+          esq='';
+          for (let i=0; i<6; i++) {
+            esq+= getattrib(faces[i], 'data-face');
+          }
+        }
+        setvalue('colorscheme', esq);
+        for (let i=0; i<6; i++) {
+          setbackground(faces[i], getvalue('pallet-'+esq[i]));
+          setattrib(faces[i], 'data-face', esq[i]);
+        }
+      }
+
+      // sets the facelets (arrows) of the 2D supercube
+      function setsuperfacelets() {
+        let sfacelets = '';
+        let num = parseInt(getvalue('cubesize'),10);
+        let f=0;
+        for (let l=num; l>0; l--) {
+          for (let c=1; c<num+1; c++) {
+            sfacelets += getattrib('SC_Ufacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        let dfb=['SC_D','SC_F','SC_B']
+        for (let i=0; i<3;i++) {
+          for (let c=1; c<(num+1); c++) {
+            for (let l=1; l<(num+1); l++) {
+              sfacelets += getattrib(dfb[i]+'facelin'+l.toString()+'col'+c.toString(), 'data-face');
+            }
+          }
+        }
+        for (let l=1; l<(num+1); l++) {
+          for (let c=num; c>0; c--) {
+            sfacelets += getattrib('SC_Lfacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        for (let c=1; c<(num+1); c++) {
+          for (let l=1; l<(num+1); l++) {
+            sfacelets += getattrib('SC_Rfacelin'+l.toString()+'col'+c.toString(), 'data-face');
+          }
+        }
+        sethtml('superfacelets', sfacelets);
+      }
+
+      // used to change the cube position in space (rotation)
+      function changeposition(action) {
+        if (action=='') {
+          setvalue('position', currentdefaults['position']);
+        }
+        let position = getvalue('position');
+        let len = position.length;
+        let last = position[len-1];
+        let sorted = [action,last].sort().join('');
+        if (!checked('positiondefault')) {
+          setdisplay('changeposition', 'block');
+          position = action!='' && position=='0' ? '' : position;
+          position = sorted=='lr' || sorted=='du' || sorted=='bf' ? position.substr(0, len-1) : position+action;
+          position = position=='' ? '0' : position;
+        } else {
+          setdisplay('changeposition', 'none');
+        }
+        position = position=='' ? '0' : position;
+        setvalue('position', position);
+      }
+
+      // useful functions to make the above code more readable
+      
+      function setdisplay(id,state) {
+        document.getElementById(id).style.display = state;
+      }
+
+      function getdisplay(id) {
+        return document.getElementById(id).style.display;
+      }
+
+      function setvalue(id,value) {
+        document.getElementById(id).value = value;
+      }
+
+      function getvalue(id) {
+        return document.getElementById(id).value;
+      }
+
+      function check(id,argument) {
+        document.getElementById(id).checked = argument;
+      }
+
+      function checked(id) {
+        return document.getElementById(id).checked;
+      }
+
+      function setbackground(id,value) {
+        document.getElementById(id).style.background = value;
+      }
+
+      function getbackground(id) {
+        return document.getElementById(id).style.background;
+      }
+
+      function gethtml(id) {
+        return document.getElementById(id).innerHTML;
+      }
+
+      function sethtml(id,content) {
+        document.getElementById(id).innerHTML = content;
+      }
+
+      function getattrib(id,attrib) {
+        return document.getElementById(id).getAttribute(attrib);
+      }
+
+      function setattrib(id, attrib, value) {
+         document.getElementById(id).setAttribute(attrib, value);
+      }
+
+      // verify if all characters of stringIn are present in stringBase
+      // returns true or false
+      function checkallin(stringIn, stringBase) {
+        return [...stringIn].every(char => stringBase.includes(char));
+      }
+
+      //verify hexadecimal color without #, returns true if valid
+      function checkcolor(hex) {
+        hex = hex.toLowerCase();
+        let out = false;
+        if (hex.length == 6 && checkallin(hex,'0123456789abcdef')) {
+          out = true;
+        }
+        return out;
+      }
+
+      // adapted from animcubejs code, averages color
+      function colorAverage(s) {
+        let r = parseInt(s.substring(1, 3), 16);
+        let g = parseInt(s.substring(3, 5), 16);
+        let b = parseInt(s.substring(5, 7), 16);
+        return ((r * 299 + g * 587 + b * 114) / 1000);
+      }
+
+      // adapted from animcubejs code, color darkner
+      function darker(s) {
+        let r = parseInt(s.substring(1, 3), 16);
+        let g = parseInt(s.substring(3, 5), 16);
+        let b = parseInt(s.substring(5, 7), 16);
+        r = Math.floor(r * .7);
+        g = Math.floor(g * .7);
+        b = Math.floor(b * .7);
+        return rgbToHex(r, g, b);
+      }
+
+      // useful functions from animcubesj code
+      function rgbToHex(r, g, b) {
+        return '#' + lpad(r.toString(16)) + lpad(g.toString(16)) + lpad(b.toString(16));
+      }
+      function lpad(s) {
+        return (('00' + s).substring(s.length));
+      }
+
+      // adapted from animcubejs code, parses the config input
+      function parseConfigFile(text) {
+        let config = {};
+        let lines = text.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+          let line = lines[i].split('=');
+          if (typeof line[1] != 'undefined')
+            config[line[0]] = line[1].trim();
+          }
+        if (config.hasOwnProperty('config')) {
+          delete config['config'];
+        }
+        return config;
+       }
+
+       // intercalete between html and animcube.txt output tabs
+       function openTab(evt, tabname) {
+  	    var i;
+  	    var x = document.getElementsByClassName("tabs");
+  	    for (i = 0; i < x.length; i++) {
+     		  x[i].style.display = 'none';
+  	    }
+  	    var activebtn = document.getElementsByClassName('tabbtn');
+  	    for (i = 0; i < x.length; i++) {
+    		  activebtn[i].style.background='lightgray';
+		      activebtn[i].style.color='gray';
+  	    }
+  	    document.getElementById(tabname).style.display = 'block';
+  	    evt.currentTarget.style.background = 'black';
+	      evt.currentTarget.style.color = 'white';
+      }
+
+</script>
+  </body>
+</html>

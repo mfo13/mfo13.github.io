@@ -15,52 +15,52 @@
         flex-wrap:wrap;
         gap:24px}
       figure{margin:0;
-        max-width:340px}
+        max-width:340px} 
       figcaption{margin-bottom:4px;
         font-weight:bold}
       .minx{max-width:100%}
       code{font-size:13px;
         overflow-wrap:anywhere}
-      table{border-collapse:collapse}
+      table{border-collapse:collapse} 
       td{border-top:1px solid #ccc;
         padding:5px 12px 5px 0;
-        vertical-align:top}
+        vertical-align:top} 
       td:first-child{min-width:130px;
         max-width:300px}
     </style>
-    <script src="scripts/AnimMinx.js"></script>
+    <script src="js/AnimMinx.js"></script>
   </head>
   <body>
     <h1>AnimMinx.js</h1>
-    <p>Drag a sticker to turn its layer. Drag the center of a face or the background to rotate the whole minx.</p>
+    <p>Drag a sticker to turn its layer. At the center of a face, the middle layer turns in five directions. To rotate the whole minx, drag the background, or any point with the right mouse button.</p>
     <div class="row">
       <figure>
         <figcaption>Megaminx</figcaption>
         <div class="minx" style="width:340px;height:380px">
-          <script>AnimMinxMega('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+          <script>AnimMinxMega('move=Us Ra random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&butsymbolscale=1.5&colorscheme=kgrbyvlnocep&bodycolor=dfdfdf')</script>
         </div>
-        <code>AnimMinxMega("move=random&amp;initrevmove=#")</code>
+        <code>AnimMinxMega("move=Us Ra random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&butsymbolscale=1.5&colorscheme=kgrbyvlnocep&bodycolor=dfdfdf")</code>
       </figure>
       <figure>
         <figcaption>Gigaminx</figcaption>
         <div class="minx" style="width:340px;height:380px">
-          <script>AnimMinxGiga('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+          <script>AnimMinxGiga('scramble=1&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&speed=50&butsymbolscale=1.5')</script>
         </div>
-        <code>AnimMinxGiga("move=random&amp;initrevmove=#")</code>
+        <code>AnimMinxGiga("scramble=1&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&speed=50&butsymbolscale=1.5")</code>
       </figure>
       <figure>
         <figcaption>Teraminx</figcaption>
         <div class="minx" style="width:340px;height:380px">
-          <script>AnimMinxTera('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+          <script>AnimMinxTera('scramble=2&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&butsymbolscale=1.5')</script>
         </div>
-        <code>AnimMinxTera("move=random&amp;initrevmove=#")</code>
+        <code>AnimMinxTera("scramble=2&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&butsymbolscale=1.5")</code>
       </figure>
       <figure>
         <figcaption>Petaminx</figcaption>
         <div class="minx" style="width:340px;height:380px">
-          <script>AnimMinxPeta('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
+          <script>AnimMinxPeta('move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&speed=20&butsymbolscale=1.5')</script>
         </div>
-        <code>AnimMinxPeta("move=random&amp;initrevmove=#")</code>
+        <code>AnimMinxPeta("move=random&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb&snap=1&speed=20&butsymbolscale=1.5")</code>
       </figure>
     </div>
     <h2>More examples</h2>
@@ -70,28 +70,23 @@
         <div class="minx" style="width:340px;height:380px">
           <script>AnimMinxMega("move={Commutator} R U R' U';{Pochmann} R++ D-- R-- D++ U'&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</script>
         </div>
-        <code>AnimMinxMega("move={Commutator} R U R&#x27; U&#x27;;{Pochmann} R++ D-- R-- D++ U&#x27;")</code>
+        <code>AnimMinxMega("move={Commutator} R U R' U';{Pochmann} R++ D-- R-- D++ U'&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</code>
       </figure>
       <figure>
         <figcaption>Hidden faces</figcaption>
         <div class="minx" style="width:340px;height:380px">
-          <script>AnimMinxGiga("hint=8&scale=6&move=2-3R U 2F' u2&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</script>
+          <script>AnimMinxGiga("hint=8&hintborder=1&scale=6&move=2-3r U 2F' u2&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</script>
         </div>
-        <code>AnimMinxGiga("hint=8&amp;scale=6&amp;move=2-3R U 2F&#x27; u2&amp;initrevmove=#")</code>
+        <code>AnimMinxGiga("hint=8&hintborder=1&scale=6&move=2-3r U 2F' u2&initrevmove=#&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</code>
       </figure>
       <figure>
         <figcaption>Sticker numbers</figcaption>
         <div class="minx" style="width:340px;height:380px">
           <script>AnimMinxGiga('numbers=1&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb')</script>
         </div>
-        <code>AnimMinxGiga("numbers=1")</code>
+        <code>AnimMinxGiga("numbers=1&movetext=1&buttonheight=20&bgcolor=ffffff&butbgcolor=99eebb")</code>
       </figure>
     </div>
-    <h2>Usage</h2>
-    <p>
-    <code>AnimMinxMega("options")</code> or <code>AnimMinx("n=megaminx&options")</code> or <code>AnimMinx3("options")</code> or <code>AnimMinx("n=3&options")</code>
-    </p>
-    <p>The same applies for Giga(5), Tera(7), Peta(9).</p>
     <h2>Faces</h2>
     <p>
       U is on top and F is in front. Around U: F, R, BR, BL and L. Around D: B, DL, FL, FR and DR. Opposite faces: U-D, F-B, R-DL, BR-FL, BL-FR and L-DR. To turn the faces B and R in sequence, write <code>B R</code> with a space, because <code>BR</code> is a face.
@@ -124,7 +119,7 @@
       </tr>
       <tr>
         <td>
-          <code>2-3U</code>
+          <code>2-3u</code>
         </td>
         <td>
           from the 2nd to the 3rd layer
@@ -263,7 +258,7 @@
       </tr>
       <tr>
         <td>
-          <code>bgcolor, cubecolor, butbgcolor, slidercolor, sliderbgcolor</code>
+          <code>bgcolor, bodycolor, butbgcolor, slidercolor, sliderbgcolor</code>
         </td>
         <td>
           hexadecimal colors
